@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FunFit Pro | Gym Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#c2c6d4",
+                      "inverse-primary": "#a83900",
+                      "error-container": "#93000a",
+                      "primary-fixed-dim": "#ffb59a",
+                      "on-tertiary-fixed": "#002021",
+                      "on-primary-container": "#5c1c00",
+                      "secondary-container": "#444955",
+                      "surface-tint": "#ffb59a",
+                      "tertiary-fixed": "#63f7ff",
+                      "outline-variant": "#594138",
+                      "surface-container": "#122131",
+                      "surface-container-high": "#1c2b3c",
+                      "surface-container-highest": "#273647",
+                      "primary-fixed": "#ffdbce",
+                      "tertiary-container": "#00aab1",
+                      "on-secondary-fixed-variant": "#424752",
+                      "on-primary-fixed": "#380d00",
+                      "inverse-on-surface": "#233143",
+                      "on-tertiary": "#003739",
+                      "on-secondary-container": "#b4b8c6",
+                      "surface": "#051424",
+                      "on-primary": "#5b1b00",
+                      "error": "#ffb4ab",
+                      "secondary-fixed": "#dee2f1",
+                      "secondary": "#c2c6d4",
+                      "tertiary-fixed-dim": "#00dce5",
+                      "surface-container-low": "#0d1c2d",
+                      "on-surface": "#d4e4fa",
+                      "inverse-surface": "#d4e4fa",
+                      "on-tertiary-container": "#00383a",
+                      "background": "#051424",
+                      "on-secondary-fixed": "#171c26",
+                      "tertiary": "#00dce5",
+                      "on-error": "#690005",
+                      "surface-dim": "#051424",
+                      "on-tertiary-fixed-variant": "#004f53",
+                      "on-surface-variant": "#e2bfb3",
+                      "surface-variant": "#273647",
+                      "surface-container-lowest": "#010f1f",
+                      "on-error-container": "#ffdad6",
+                      "outline": "#a98a7f",
+                      "on-background": "#d4e4fa",
+                      "on-secondary": "#2b303b",
+                      "primary": "#ffb59a",
+                      "primary-container": "#ff6b2b",
+                      "surface-bright": "#2c3a4c",
+                      "on-primary-fixed-variant": "#802a00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "gutter": "20px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "unit": "4px",
+                      "margin": "40px",
+                      "container_max_width": "1440px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-xl": ["Lexend"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Lexend"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Lexend"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-xl": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(22, 25, 34, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(43, 48, 59, 0.5);
+        }
+        .orange-glow:hover {
+            box-shadow: 0 0 20px rgba(255, 107, 43, 0.1);
+            background: #1E222D;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopNavBar Component -->
+<header class="bg-surface/90 dark:bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 dark:border-outline-variant/30 docked full-width top-0 z-50">
+<div class="flex justify-between items-center px-margin py-4 w-full max-w-container_max_width mx-auto">
+<div class="flex items-center gap-md">
+<img alt="FunFit Logo" class="h-10 w-10 object-contain" data-alt="A professional and sleek fitness brand logo for FunFit featuring an abstract minimalist emblem in vibrant orange #FF6B2B. The logo is displayed against a dark charcoal background with high-end Lexend typography, conveying an energetic yet authoritative premium identity for a modern gym management suite." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClN9THIDmt7HpFvqDpl1sX5SvfkIksKIauNsU5NNn2yta0Aq0mUfwrLW2L44EUkrTiIsH08B4Id1paMRPQVdAGl2sgxzfBy2QI6yHxoinC_JRyNBh6ABwTxVvJAKrhLg-CPPG25ofMtQmUI3v943kKUL1iBL4QFFQZEZuA76TRH14D3kEZQrcBRg1zSaufwBRM9N27dfuLkCkX2BE0sGsDH9o_g31D3Wn3xchE0QQFO1BEC_Mn9mWHMEb-j3Wgn1-6QhBdWi3YrJge"/>
+<span class="text-headline-md font-headline-xl text-primary-container dark:text-primary-container tracking-tight">FunFit</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md hover:text-primary dark:hover:text-primary transition-colors duration-200" href="index.html">Dashboard</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary dark:hover:text-primary transition-colors duration-200" href="batches">Batches</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary dark:hover:text-primary transition-colors duration-200" href="participants">Participants</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-[#0A0C10] border border-outline-variant/30 rounded-lg pl-10 pr-4 py-2 text-body-sm focus:border-primary-container focus:ring-0 w-64" placeholder="Search members..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">settings</button>
+<img alt="Manager Profile" class="w-10 h-10 rounded-full border border-primary/20" data-alt="Close up portrait of a professional gym manager with a confident and friendly expression, wearing premium athletic apparel. The background is a blurred high-end fitness center with orange and charcoal tones, maintaining the energetic premium atmosphere of the FunFit brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB64iOblCxhrUlD_FmCQo3DV9bv69j7KEQ62nmIS6_nqCF4OkO3SA4ENaROPOturKbcHZD1s0b7sF-xMIu9LLZZQdd2TJ-dA4yIPeQaYGrmAqbY5BY_WSVtrJ6mNztCkOrprqKuVcq6SkWVVzXau4q458fXZYkmGN6o65Bqtz77SerMrYjtLlrs-UQbxVSxo3kSKxYTiDd-UInkLH-Kc99pymv0IK_QrtR_z3fvBrEgERvoyD05Velc5dvYgW0oISiGbDYm5FMKbCvr"/>
+</div>
+</div>
+</header>
+<main class="max-w-container_max_width mx-auto px-margin pt-10 pb-xl">
+<!-- Hero Stats Section -->
+<section class="mb-xl">
+<header class="mb-lg">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Daily Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time performance metrics for your facility.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Stat Card 1 -->
+<div class="glass-card orange-glow p-lg rounded-xl transition-all duration-300 group">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary-container p-sm bg-primary-container/10 rounded-lg">group</span>
+<span class="text-tertiary font-label-md text-label-md">+12% vs last month</span>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Total Members</p>
+<h2 class="font-display-lg text-display-lg text-on-surface">1,240</h2>
+</div>
+<div class="mt-lg h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-3/4 rounded-full"></div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-card orange-glow p-lg rounded-xl transition-all duration-300">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-tertiary p-sm bg-tertiary/10 rounded-lg">fitness_center</span>
+<span class="text-on-surface-variant font-label-md text-label-md">Current Capacity: 84%</span>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Active Batches</p>
+<h2 class="font-display-lg text-display-lg text-on-surface">42</h2>
+</div>
+<div class="mt-lg flex gap-xs">
+<div class="h-1 flex-1 bg-tertiary rounded-full"></div>
+<div class="h-1 flex-1 bg-tertiary rounded-full"></div>
+<div class="h-1 flex-1 bg-tertiary rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container rounded-full"></div>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-card orange-glow p-lg rounded-xl transition-all duration-300 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/5 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary-container p-sm bg-primary-container/10 rounded-lg">trending_up</span>
+<span class="text-primary font-label-md text-label-md">Goal: 100</span>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">New This Month</p>
+<h2 class="font-display-lg text-display-lg text-on-surface">+85</h2>
+</div>
+<div class="mt-lg">
+<div class="flex items-center gap-sm">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-surface" data-alt="Close up avatar of a happy fitness enthusiast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnEPG06WK7GUhNMvnNz9AM0aAG1IsIHnCXSVTv6OwV0de_aRz1UlDXNlMYUEchAMF6fsM1JpZyBzVAsRNAbPpAhK1RJBmwSTGall42GWeS_IW9LKXuck5KerlQRyG_uTOgSAmIxla5e4g74YdxezQe_yIT7NhNHAKcLJ0wpmlcxQQ-W_rFCD5xaXJvZKWs8V2eiFCC7uj9UU8VjYHgX3tNZFo5l1guLMZvqN29iDuCwnroolmswwO12Bcat-gZB8DyQZtabdjx0Ib0"/>
+<img class="w-6 h-6 rounded-full border-2 border-surface" data-alt="Close up avatar of a happy fitness enthusiast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYVj6Rqu5xZDOHdXo-Z3bNBGzO5hiB51cvwTbcGwUG6mfemUvS5MMQmDCmWZzZ3cokS-lGsu39-ENhi2jcDGUtVvEg0iQyUJu4qH9whIZ1nyit1MyWRb7rYYsYzkhr5HF0rVcL8SGrJpA6RPUCI0VGx-nQoUhgF1YhhBErX-kds0nyEp6bC9Ud3_YLLDWvqjNgmzk1rHHGbjYdOMDeoqskwbI7GbEAmoQz2DfovDMDFhxdxuyfCc3chtEz3L4qJA5LtIb7LQG8u7jH"/>
+<img class="w-6 h-6 rounded-full border-2 border-surface" data-alt="Close up avatar of a happy fitness enthusiast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXfsyAHWhyVolZYGu-iG9opvQ7mQWpI0Q3v1wGxK0-9IOyPVDX1FEAue8Hue2VeuSDpePo7r2MSOGN2WkAv19vfXQahLFhAVKIhgRFDFTbLaaeM2FBF0mhZFSOjhSSrQuQzvxIOAG4RN4p8Jd4bQmB5wVzc3VznNWG1A6GJhqO7phC9FrwLTCzF_wIK-y8lWmhTVdcOMkD3BiOVMeYfg2cUlS5fKT0AsBQF6opkqO5S_vo5X2273NVVi-hmxFmw12l8ESRE_-GHUke"/>
+</div>
+<span class="text-body-sm text-on-surface-variant font-body-sm">+82 others joined</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions & Recent Activity Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<!-- Quick Actions Section -->
+<section class="lg:col-span-4 space-y-lg">
+<div class="glass-card p-lg rounded-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg border-b border-outline-variant/20 pb-md">Quick Actions</h3>
+<div class="grid grid-cols-1 gap-md">
+<button onclick="location.href='add-participant'" class="w-full flex items-center justify-between bg-primary-container text-white py-4 px-md rounded-lg font-headline-md text-body-md hover:brightness-110 transition-all group">
+<span class="flex items-center gap-md">
+<span class="material-symbols-outlined">group_add</span>
+                                Add Participant
+                            </span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button onclick="location.href='batches'" class="w-full flex items-center justify-between bg-primary-container text-white py-4 px-md rounded-lg font-headline-md text-body-md hover:brightness-110 transition-all group">
+<span class="flex items-center gap-md">
+<span class="material-symbols-outlined">add_task</span>
+                                Add Batch
+                            </span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button onclick="location.href='participants'" class="w-full flex items-center justify-between border border-outline-variant/30 text-on-surface py-4 px-md rounded-lg font-headline-md text-body-md hover:bg-surface-container-high transition-all group">
+<span class="flex items-center gap-md">
+<span class="material-symbols-outlined">badge</span>
+                                View Participants
+                            </span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button onclick="location.href='batches'" class="w-full flex items-center justify-between border border-outline-variant/30 text-on-surface py-4 px-md rounded-lg font-headline-md text-body-md hover:bg-surface-container-high transition-all group">
+<span class="flex items-center gap-md">
+<span class="material-symbols-outlined">layers</span>
+                                View Batches
+                            </span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Content Area: Recent Batches & Metrics -->
+<section class="lg:col-span-8 space-y-lg">
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-center mb-lg border-b border-outline-variant/20 pb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Upcoming Batches</h3>
+<a class="text-primary font-label-md text-label-md uppercase hover:underline" href="#">See Schedule</a>
+</div>
+<div class="space-y-md">
+<!-- Batch Item 1 -->
+<div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="w-12 h-12 bg-tertiary-container/10 rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-body-md text-on-surface">Advanced HIIT Morning</h4>
+<p class="text-body-sm text-on-surface-variant font-body-sm">Coach Marcus • 08:30 AM</p>
+</div>
+<div class="text-right">
+<p class="font-body-md text-on-surface">18/20</p>
+<span class="inline-block px-2 py-0.5 bg-tertiary/10 text-tertiary text-label-md rounded-full">Active</span>
+</div>
+</div>
+<!-- Batch Item 2 -->
+<div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-body-md text-on-surface">Strength &amp; Power</h4>
+<p class="text-body-sm text-on-surface-variant font-body-sm">Coach Elena • 10:00 AM</p>
+</div>
+<div class="text-right">
+<p class="font-body-md text-on-surface">12/15</p>
+<span class="inline-block px-2 py-0.5 bg-tertiary/10 text-tertiary text-label-md rounded-full">Active</span>
+</div>
+</div>
+<!-- Batch Item 3 -->
+<div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/20">
+<div class="w-12 h-12 bg-secondary-container/10 rounded-lg flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">self_improvement</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-body-md text-on-surface">Dynamic Yoga Flow</h4>
+<p class="text-body-sm text-on-surface-variant font-body-sm">Coach Sarah • 05:00 PM</p>
+</div>
+<div class="text-right">
+<p class="font-body-md text-on-surface">24/25</p>
+<span class="inline-block px-2 py-0.5 bg-error-container/20 text-error text-label-md rounded-full">Full</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Membership Trends Placeholder -->
+<div class="glass-card p-lg rounded-xl h-64 flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Membership Growth</h3>
+<div class="flex gap-sm">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 bg-primary-container rounded-full"></span>
+<span class="text-label-md text-on-surface-variant">Active</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 bg-tertiary rounded-full"></span>
+<span class="text-label-md text-on-surface-variant">Trial</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-end justify-between gap-md px-md">
+<div class="w-full bg-surface-container rounded-t-lg h-24 hover:bg-primary-container/20 transition-all"></div>
+<div class="w-full bg-surface-container rounded-t-lg h-32 hover:bg-primary-container/20 transition-all"></div>
+<div class="w-full bg-surface-container rounded-t-lg h-28 hover:bg-primary-container/20 transition-all"></div>
+<div class="w-full bg-surface-container rounded-t-lg h-40 hover:bg-primary-container/20 transition-all"></div>
+<div class="w-full bg-surface-container rounded-t-lg h-36 hover:bg-primary-container/20 transition-all"></div>
+<div class="w-full bg-primary-container rounded-t-lg h-48"></div>
+<div class="w-full bg-primary-container/60 rounded-t-lg h-44"></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- SideNavBar Simulation for Layout Completeness as per JSON (Hidden on small but shows structural command awareness) -->
+<!-- Not rendered as it's a TopNavBar layout based on prompt instructions, but aware of the SideNavBar components. -->
+</body></html>

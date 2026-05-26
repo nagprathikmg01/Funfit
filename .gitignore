@@ -1,0 +1,34 @@
+# Maven
+target/
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.jar
+Funfit_Source_Backup/
+
+
+# Java Class files
+*.class
+
+# Tomcat
+apache-tomcat-*/
+
+# IDE/Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Scratch directories/files
+scratch/
+
+# OS Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
